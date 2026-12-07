@@ -2,30 +2,28 @@ name: Android APK Derleme
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 jobs:
   build:
+    name: APK Derle
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+    steps:
+      - name: Kaynak kodu indir
+        uses: actions/checkout@v4
+
+      - name: Java kurulumu
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: APK oluştur
+      - name: APK derle
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: APK kaydet
-      uses:actions/upload-artifact@v4
-      with:
-      name:KisiselAI-APK
-      path:app/build/outputs/apk/debug/*.apk
+      - name: APK dosyasını kaydet
         uses: actions/upload-artifact@v4
         with:
           name: KisiselAI-APK
